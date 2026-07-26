@@ -21,7 +21,7 @@
 
 ```bash
 # 1. 添加市场
-/plugin marketplace add <your-github-username>/org-diagnosis-marketplace
+/plugin marketplace add seriousplay/org-diagnosis-marketplace
 
 # 2. 安装专家
 /plugin install org-diagnosis-expert@org-diagnosis-marketplace
@@ -37,7 +37,7 @@
     "org-diagnosis": {
       "source": {
         "source": "github",
-        "repo": "<your-github-username>/org-diagnosis-marketplace"
+        "repo": "seriousplay/org-diagnosis-marketplace"
       }
     }
   },
@@ -53,7 +53,7 @@
 
 ```bash
 # 添加市场
-codebuddy plugin marketplace add https://github.com/<your-github-username>/org-diagnosis-marketplace
+codebuddy plugin marketplace add https://github.com/seriousplay/org-diagnosis-marketplace
 
 # 安装专家
 codebuddy plugin install org-diagnosis-expert@org-diagnosis-marketplace
