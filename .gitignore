@@ -1,0 +1,8 @@
+.DS_Store
+*.pyc
+__pycache__/
+*.zip
+.zip-metadata.json
+.marketplace-version
+*.txt
+!README.md

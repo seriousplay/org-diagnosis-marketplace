@@ -1,0 +1,36 @@
+{
+  "name": "org-diagnosis-marketplace",
+  "description": "组织诊断专家市场 — 提供 6 大框架的智能组织诊断能力",
+  "owner": {
+    "name": "Oracle",
+    "email": ""
+  },
+  "metadata": {
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "org-diagnosis-expert",
+      "description": "Organizational diagnosis expert with 6 frameworks (7S, Burke-Litwin, Nadler-Tushman, ONA, Org Effectiveness, Change Management), auto-matching, and deep report generation",
+      "source": "./plugins/org-diagnosis-expert",
+      "version": "1.0.0",
+      "category": "productivity",
+      "author": {
+        "name": "Oracle"
+      },
+      "homepage": "",
+      "license": "MIT",
+      "skills": [
+        "./plugins/org-diagnosis-expert/skills/org-diagnosis-router",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-mckinsey-7s",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-burke-litwin",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-nadler-tushman",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-ona",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-org-effectiveness",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-change-mgmt",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-report-generator",
+        "./plugins/org-diagnosis-expert/skills/diagnosis-cross-synthesis"
+      ]
+    }
+  ]
+}
