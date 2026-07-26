@@ -266,6 +266,46 @@ def generate_pdf(input_path, output_path):
             pdf.score_bar(label, val)
         page_num += 1
 
+    # Loop analysis (5R framework)
+    loop_analysis = data.get("loop_analysis", {})
+    if loop_analysis and isinstance(loop_analysis, dict):
+        pdf.add_page()
+        pdf.section_title("三、闭环对齐分析")
+        la_desc = loop_analysis.get("description", "")
+        if la_desc:
+            pdf.body_text(la_desc)
+        breakpoints = loop_analysis.get("breakpoints", [])
+        if breakpoints:
+            pdf.ln(4)
+            pdf.set_font(pdf.font_name, "B", 11)
+            pdf.set_text_color(50, 50, 50)
+            pdf.cell(0, 8, "进化断点:")
+            pdf.ln(8)
+            severity_colors = {"致命": (180, 40, 40), "严重": (160, 90, 20), "中等": (150, 130, 20), "轻微": (50, 110, 20)}
+            content_w = pdf.w - pdf.l_margin - pdf.r_margin
+            for bp in breakpoints:
+                sev = bp.get("severity", "中等")
+                r, g, b = severity_colors.get(sev, (90, 90, 90))
+                from_r = bp.get("from", "")
+                to_r = bp.get("to", "")
+                symptom = bp.get("symptom", "")
+                root_cause = bp.get("root_cause", "")
+                pdf.set_font(pdf.font_name, "B", 10)
+                pdf.set_text_color(r, g, b)
+                pdf.multi_cell(content_w, 6, f"[{sev}] {from_r} -> {to_r}")
+                pdf.set_font(pdf.font_name, "", 10)
+                pdf.set_text_color(80, 80, 80)
+                pdf.multi_cell(content_w, 5, f"  症状: {symptom}")
+                pdf.multi_cell(content_w, 5, f"  根因: {root_cause}")
+                pdf.ln(3)
+        evolution_path = loop_analysis.get("evolution_path", "")
+        if evolution_path:
+            pdf.ln(2)
+            pdf.set_font(pdf.font_name, "B", 10)
+            pdf.set_text_color(50, 50, 50)
+            pdf.multi_cell(content_w, 6, f"最小进化路径: {evolution_path}")
+        page_num += 1
+
     # === Dimensions Detail ===
     pdf.add_page()
     pdf.section_title(f"{'三' if page_num == 3 else '四' if page_num == 4 else '五' if page_num == 5 else '六'}、各维度详细分析")

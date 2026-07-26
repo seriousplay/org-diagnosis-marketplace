@@ -1,7 +1,7 @@
 {
   "name": "org-diagnosis-expert",
-  "version": "1.0.0",
-  "description": "Organizational diagnosis expert with 6 frameworks, auto-matching, and deep report generation",
+  "version": "1.1.0",
+  "description": "Organizational diagnosis expert with 7 frameworks (incl. AI-era 5R), auto-matching, and deep report generation",
   "author": {
     "name": "Oracle",
     "email": ""
@@ -20,8 +20,8 @@
     "zh": "组织诊断顾问"
   },
   "displayDescription": {
-    "en": "Integrates 6 organizational diagnosis frameworks with conversational intent matching to generate explainable deep diagnostic reports.",
-    "zh": "整合6大组织诊断框架，通过对话式意图识别自动匹配诊断工具，生成可解释的深度组织诊断报告。"
+    "en": "Integrates 7 organizational diagnosis frameworks (incl. AI-era 5R model) with conversational intent matching to generate explainable deep diagnostic reports.",
+    "zh": "整合7大组织诊断框架（含AI时代5R模型），通过对话式意图识别自动匹配诊断工具，生成可解释的深度组织诊断报告。"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "09-OperationsHR",
@@ -33,11 +33,13 @@
   "tags": [
     { "en": "Org Diagnosis", "zh": "组织诊断" },
     { "en": "Org Health", "zh": "组织健康度" },
-    { "en": "Change Management", "zh": "变革管理" }
+    { "en": "Change Management", "zh": "变革管理" },
+    { "en": "AI Transformation", "zh": "AI转型诊断" }
   ],
   "quickPrompts": [
     { "en": "Help me diagnose my organization", "zh": "帮我做一个组织诊断" },
     { "en": "Our org is inefficient, where's the problem?", "zh": "我们组织效率低下，问题出在哪里？" },
-    { "en": "Assess our team's change readiness", "zh": "评估我们团队的变革准备度" }
+    { "en": "Assess our team's change readiness", "zh": "评估我们团队的变革准备度" },
+    { "en": "Diagnose our AI transformation bottlenecks", "zh": "诊断我们的AI转型瓶颈" }
   ]
 }

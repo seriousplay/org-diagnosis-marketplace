@@ -46,6 +46,7 @@ def generate_html(data):
     congruence_matrix = data.get("congruence_matrix", [])
     force_field = data.get("force_field", {})
     adkar_scores = data.get("adkar_scores", {})
+    loop_analysis = data.get("loop_analysis", {})
     cross_analysis = data.get("cross_analysis", data.get("cross_analysis", ""))
 
     # Radar chart data
@@ -165,6 +166,36 @@ def generate_html(data):
             color, bg, tc = get_score_color(val)
             adkar_items += f'<div class="adkar-item" style="background:{bg};color:{tc};border-bottom:3px solid {color};"><span class="adkar-label">{label}</span><span class="adkar-score">{val}/5</span></div>'
         framework_analysis_html += f'<h2 class="section-title">ADKAR 准备度</h2><div class="adkar-container">{adkar_items}</div>'
+    if loop_analysis and isinstance(loop_analysis, dict):
+        la_desc = loop_analysis.get("description", "")
+        breakpoints = loop_analysis.get("breakpoints", [])
+        evolution_path = loop_analysis.get("evolution_path", "")
+        la_html = ""
+        if la_desc:
+            la_html += f'<p class="analysis-text">{la_desc}</p>'
+        if breakpoints:
+            severity_colors = {"致命": "#E24B4A", "严重": "#BA7517", "中等": "#B8951E", "轻微": "#3B6D11"}
+            bp_items = ""
+            for bp in breakpoints:
+                sev = bp.get("severity", "中等")
+                sev_color = severity_colors.get(sev, "#5F5E5A")
+                from_r = bp.get("from", "")
+                to_r = bp.get("to", "")
+                symptom = bp.get("symptom", "")
+                root_cause = bp.get("root_cause", "")
+                bp_items += f'''
+                <div class="breakpoint-card" style="border-left:4px solid {sev_color};">
+                    <div class="bp-header">
+                        <span class="bp-flow">{from_r} &rarr; {to_r}</span>
+                        <span class="bp-severity" style="background:{sev_color}20;color:{sev_color};">{sev}</span>
+                    </div>
+                    <div class="bp-symptom"><strong>症状:</strong> {symptom}</div>
+                    <div class="bp-rootcause"><strong>根因:</strong> {root_cause}</div>
+                </div>'''
+            la_html += f'<div class="breakpoints-container">{bp_items}</div>'
+        if evolution_path:
+            la_html += f'<div class="evolution-path"><strong>最小进化路径:</strong> {evolution_path}</div>'
+        framework_analysis_html += f'<h2 class="section-title">闭环对齐分析</h2>{la_html}'
 
     # Build score overview cards
     score_cards_html = ""
@@ -307,6 +338,15 @@ body {{ font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif
 .adkar-item {{ flex: 1; padding: 16px; border-radius: 8px; text-align: center; }}
 .adkar-label {{ display: block; font-size: 13px; font-weight: 600; }}
 .adkar-score {{ display: block; font-size: 22px; font-weight: 600; margin-top: 6px; }}
+
+.breakpoints-container {{ display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }}
+.breakpoint-card {{ background: #fafaf8; border-radius: 8px; padding: 14px 16px; }}
+.bp-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }}
+.bp-flow {{ font-size: 15px; font-weight: 600; color: #2D2C2A; }}
+.bp-severity {{ font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }}
+.bp-symptom {{ font-size: 13px; color: #5F5E5A; margin-bottom: 4px; }}
+.bp-rootcause {{ font-size: 13px; color: #5F5E5A; }}
+.evolution-path {{ background: #fafaf8; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 14px; color: #2D2C2A; }}
 
 .disclaimer {{ text-align: center; font-size: 12px; color: #888780; padding: 20px; border-top: 1px solid #e0e0de; margin-top: 20px; }}
 
